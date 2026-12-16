@@ -23,7 +23,11 @@ DEEPL_API_KEY = os.getenv("DEEPL_API_KEY")
 translator = None
 
 if DEEPL_API_KEY:
-    translator = deepl.DeepLClient(DEEPL_API_KEY)
+    try:
+        translator = deepl.DeepLClient(DEEPL_API_KEY)
+        print("DeepL API initialized successfully.")
+    except Exception as error:
+        print("DeepL Initialization Error:", error)
 
 
 # ======================================
@@ -31,7 +35,6 @@ if DEEPL_API_KEY:
 # ======================================
 
 LANGUAGES = {
-
     "en": "English",
     "bn": "Bengali",
     "hi": "Hindi",
@@ -54,7 +57,6 @@ LANGUAGES = {
     "el": "Greek",
     "id": "Indonesian",
     "uk": "Ukrainian"
-
 }
 
 
@@ -62,13 +64,10 @@ LANGUAGES = {
 # DEEPL LANGUAGE CODES
 # ======================================
 
-# Bengali and Hindi are kept in the application.
-# They are not included here because this DeepL
-# configuration does not provide these language codes.
-
 DEEPL_SOURCE_CODES = {
-
     "en": "EN",
+    "bn": "BN",
+    "hi": "HI",
     "fr": "FR",
     "es": "ES",
     "de": "DE",
@@ -88,13 +87,13 @@ DEEPL_SOURCE_CODES = {
     "el": "EL",
     "id": "ID",
     "uk": "UK"
-
 }
 
 
 DEEPL_TARGET_CODES = {
-
     "en": "EN-US",
+    "bn": "BN",
+    "hi": "HI",
     "fr": "FR",
     "es": "ES",
     "de": "DE",
@@ -114,22 +113,17 @@ DEEPL_TARGET_CODES = {
     "el": "EL",
     "id": "ID",
     "uk": "UK"
-
 }
 
 
 # ======================================
-# MYMEMORY TRANSLATION
+# MYMEMORY TRANSLATION BACKUP
 # ======================================
 
 def mymemory_translate(text, source, target):
 
     chunks = []
-
     current_chunk = ""
-
-    # MyMemory request size is limited.
-    # Keep each chunk below 450 UTF-8 bytes.
 
     for word in text.split(" "):
 
@@ -143,7 +137,6 @@ def mymemory_translate(text, source, target):
             current_chunk = word
 
         else:
-
             current_chunk = test_chunk
 
     if current_chunk:
@@ -154,10 +147,8 @@ def mymemory_translate(text, source, target):
     for chunk in chunks:
 
         params = {
-
             "q": chunk,
             "langpair": f"{source}|{target}"
-
         }
 
         url = (
@@ -166,16 +157,13 @@ def mymemory_translate(text, source, target):
         )
 
         req = urllib.request.Request(
-
             url,
-
             headers={
                 "User-Agent": "LinguaAI/1.0"
             }
-
         )
 
-        with urllib.request.urlopen(req, timeout=25) as response:
+        with urllib.request.urlopen(req, timeout=20) as response:
 
             result = json.loads(
                 response.read().decode("utf-8")
@@ -183,19 +171,18 @@ def mymemory_translate(text, source, target):
 
         if str(result.get("responseStatus")) != "200":
 
-            error = result.get(
-                "responseDetails",
-                "Translation unavailable."
+            raise Exception(
+                result.get(
+                    "responseDetails",
+                    "MyMemory translation unavailable."
+                )
             )
-
-            raise Exception(error)
 
         translated = result.get(
             "responseData", {}
         ).get("translatedText", "")
 
         if not translated:
-
             raise Exception("No translation received.")
 
         translated_chunks.append(translated)
@@ -209,7 +196,6 @@ def mymemory_translate(text, source, target):
 
 @app.route("/")
 def home():
-
     return render_template("index.html")
 
 
@@ -225,46 +211,37 @@ def translate():
         data = request.get_json(silent=True)
 
         if not data:
-
             return jsonify({
                 "error": "Invalid request."
             }), 400
 
         text = data.get("text", "").strip()
-
         source = data.get("source", "auto")
-
         target = data.get("target", "bn")
-
 
         # INPUT VALIDATION
 
         if not text:
-
             return jsonify({
                 "error": "Please enter some text."
             }), 400
 
         if len(text) > 500:
-
             return jsonify({
                 "error": "Maximum 500 characters allowed."
             }), 400
 
         if source != "auto" and source not in LANGUAGES:
-
             return jsonify({
                 "error": "Invalid source language."
             }), 400
 
         if target not in LANGUAGES:
-
             return jsonify({
                 "error": "Invalid target language."
             }), 400
 
         if source == target:
-
             return jsonify({
                 "error": "Please select two different languages."
             }), 400
@@ -293,30 +270,33 @@ def translate():
                     )
 
                     result = translator.translate_text(
-
                         text,
-
                         source_lang=source_code,
-
                         target_lang=DEEPL_TARGET_CODES[target]
-
                     )
 
+                    detected = getattr(
+                        result,
+                        "detected_source_lang",
+                        None
+                    )
+
+                    print("DeepL Translation Successful")
+
                     return jsonify({
-
                         "translated_text": result.text,
-
                         "detected_language": (
-                            result.detected_source_lang.lower()
+                            detected.lower() if detected else source
                         ),
-
                         "provider": "DeepL"
-
                     })
 
                 except Exception as error:
 
                     print("DeepL Error:", error)
+
+        else:
+            print("DeepL API Key is missing.")
 
 
         # ======================================
@@ -332,23 +312,17 @@ def translate():
             )
 
             translated = mymemory_translate(
-
                 text,
-
                 mymemory_source,
-
                 target
-
             )
 
+            print("MyMemory Translation Successful")
+
             return jsonify({
-
                 "translated_text": translated,
-
                 "detected_language": source,
-
                 "provider": "MyMemory"
-
             })
 
         except Exception as error:
@@ -361,12 +335,10 @@ def translate():
         # ======================================
 
         return jsonify({
-
             "error": (
                 "Translation is currently unavailable "
                 "for this language pair. Please try again later."
             )
-
         }), 502
 
 
@@ -375,9 +347,7 @@ def translate():
         print("Translation Error:", error)
 
         return jsonify({
-
             "error": "Something went wrong. Please try again."
-
         }), 500
 
 
@@ -386,5 +356,4 @@ def translate():
 # ======================================
 
 if __name__ == "__main__":
-
     app.run(debug=True)
