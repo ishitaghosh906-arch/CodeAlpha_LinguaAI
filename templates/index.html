@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaAI - AI Language Translator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="nav-container">
+
+        <a href="#" class="logo">
+            <div class="logo-icon"><i class="fas fa-language"></i></div>
+            <div>
+                <h2>Lingua<span>AI</span></h2>
+                <small>Break Language Barriers</small>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home" class="active"><i class="fas fa-house"></i> Home</a>
+            <a href="#translator"><i class="fas fa-language"></i> Translator</a>
+            <a href="#features"><i class="fas fa-star"></i> Features</a>
+            <a href="#about"><i class="fas fa-circle-info"></i> About</a>
+        </nav>
+
+        <a href="https://github.com/" target="_blank" class="github-btn">
+            <i class="fab fa-github"></i> GitHub
+        </a>
+
+    </div>
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-container">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                AI Powered Translation ✨
+            </div>
+
+            <h1>
+                AI Language<br>
+                <span>Translator</span>
+            </h1>
+
+            <h3>Translate. Communicate. Connect. 💜</h3>
+
+            <p>
+                Instantly translate your text into 100+ languages
+                with the power of AI. Break language barriers and
+                connect with people around the world.
+            </p>
+
+            <a href="#translator" class="hero-btn">
+                Start Translating <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <div class="hero-bottom">
+                <div class="mini-globe">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div>
+                    <strong>One platform, many languages.</strong>
+                    <small>Simple. Smart. Accessible.</small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- HERO VISUAL -->
+        <div class="hero-visual">
+
+            <div class="floating-card card-one">
+                <span class="language-icon">EN</span>
+                <div>
+                    <strong>Hello there! 👋</strong>
+                    <small>English</small>
+                </div>
+                <i class="fas fa-circle-check check"></i>
+            </div>
+
+            <div class="floating-card card-two">
+                <span class="language-icon">FR</span>
+                <div>
+                    <strong>Bonjour!</strong>
+                    <small>French</small>
+                </div>
+                <i class="fas fa-circle-check check"></i>
+            </div>
+
+            <div class="floating-card card-three">
+                <span class="language-icon">BN</span>
+                <div>
+                    <strong>নমস্কার!</strong>
+                    <small>Bengali</small>
+                </div>
+                <i class="fas fa-circle-check check"></i>
+            </div>
+
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+
+            <div class="globe-circle">
+                <i class="fas fa-earth-americas"></i>
+            </div>
+
+            <div class="sparkle sparkle-one">✦</div>
+            <div class="sparkle sparkle-two">✧</div>
+            <div class="sparkle sparkle-three">✦</div>
+
+            <div class="smart-label">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                Smart Translation
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- TRANSLATOR SECTION -->
+<section class="translator-section" id="translator">
+
+    <div class="section-heading">
+        <span class="section-tag">TRANSLATE ANYTHING</span>
+        <h2>Break Language <span>Barriers</span></h2>
+        <p>Translate your words and connect with the world.</p>
+    </div>
+
+    <div class="translator-card">
+
+        <!-- LANGUAGE SELECTORS -->
+        <div class="language-row">
+
+            <div class="language-select">
+                <label>From:</label>
+                <div class="select-box">
+                    <i class="fas fa-globe"></i>
+                    <select id="sourceLanguage">
+                        <option value="auto">Auto Detect</option>
+                        <option value="en">English</option>
+                        <option value="bn">Bengali</option>
+                        <option value="hi">Hindi</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="it">Italian</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="ru">Russian</option>
+                        <option value="ja">Japanese</option>
+                        <option value="ko">Korean</option>
+                        <option value="zh-CN">Chinese</option>
+                        <option value="ar">Arabic</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="swap-btn" id="swapButton" title="Swap Languages">
+                <i class="fas fa-right-left"></i>
+            </button>
+
+            <div class="language-select">
+                <label>To:</label>
+                <div class="select-box">
+                    <i class="fas fa-globe"></i>
+                    <select id="targetLanguage">
+                        <option value="en">English</option>
+                        <option value="bn">Bengali</option>
+                        <option value="hi">Hindi</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="it">Italian</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="ru">Russian</option>
+                        <option value="ja">Japanese</option>
+                        <option value="ko">Korean</option>
+                        <option value="zh-CN">Chinese</option>
+                        <option value="ar">Arabic</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- TEXT BOXES -->
+        <div class="text-area-row">
+
+            <div class="text-panel">
+
+                <textarea
+                    id="inputText"
+                    maxlength="500"
+                    placeholder="Enter text to translate..."
+                ></textarea>
+
+                <div class="text-footer">
+                    <span id="charCount">0/500</span>
+                    <i class="fas fa-circle-xmark clear-icon" id="clearButton" title="Clear text"></i>
+                </div>
+
+            </div>
+
+
+            <div class="text-panel output-panel">
+
+                <div id="outputText" class="output-text"></div>
+
+                <div class="output-placeholder" id="outputPlaceholder">
+                    <i class="fas fa-language"></i>
+                    <h3>Your translation will appear here</h3>
+                    <p>Start by entering text and selecting languages.</p>
+                </div>
+
+                <div class="text-footer">
+                    <span id="outputStatus">Ready to translate</span>
+                    <i class="fas fa-circle-check output-check"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MESSAGE -->
+        <div id="messageBox" class="message-box"></div>
+
+
+        <!-- ACTION BUTTONS -->
+        <div class="action-buttons">
+
+            <button class="action-btn clear-action" id="clearAction" onclick="document.getElementById('clearButton').click()">
+                <i class="fas fa-trash"></i> Clear
+            </button>
+
+            <button class="translate-btn" id="translateButton">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                <span>Translate Now</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <button class="action-btn" id="listenButton">
+                <i class="fas fa-volume-high"></i> Listen
+            </button>
+
+            <button class="action-btn" id="copyButton">
+                <i class="far fa-copy"></i> Copy
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FEATURES SECTION -->
+<section class="features-section" id="features">
+
+    <div class="section-heading">
+        <span class="section-tag">WHY CHOOSE LINGUAAI?</span>
+        <h2>Powerful Features for a <span>Seamless Experience</span></h2>
+        <p>Everything you need to communicate without boundaries.</p>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <h3>Instant Translation</h3>
+            <p>Get accurate translations in seconds with intelligent AI technology.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-globe"></i>
+            </div>
+            <h3>100+ Languages</h3>
+            <p>Translate into multiple languages and connect with people worldwide.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-shield-halved"></i>
+            </div>
+            <h3>Accurate & Reliable</h3>
+            <p>Enjoy a smooth translation experience powered by AI.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-mobile-screen-button"></i>
+            </div>
+            <h3>Responsive Design</h3>
+            <p>Works perfectly on desktops, tablets and mobile devices.</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+    <div class="about-content">
+        <div class="about-icon">
+            <i class="fas fa-language"></i>
+        </div>
+        <h2>About <span>LinguaAI</span></h2>
+        <p>
+            LinguaAI is an AI-powered language translation platform
+            designed to make communication easier. Our goal is to
+            connect people across the world by breaking language barriers.
+        </p>
+        <a href="#translator" class="hero-btn">
+            Try Translator <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-logo">
+            <i class="fas fa-language"></i>
+            Lingua<span>AI</span>
+        </div>
+
+        <p>Translate Today. Explore a Connected World. 💜</p>
+
+        <div class="social-links">
+            <a href="https://github.com/" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+
+    <div class="copyright">
+        © 2026 LinguaAI. All Rights Reserved.
+    </div>
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
