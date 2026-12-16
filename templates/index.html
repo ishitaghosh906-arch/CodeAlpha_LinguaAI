@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,7 +38,7 @@
             <a href="#about"><i class="fas fa-circle-info"></i> About</a>
         </nav>
 
-        <a href="https://github.com/" target="_blank" class="github-btn">
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="github-btn">
             <i class="fab fa-github"></i> GitHub
         </a>
 
@@ -67,7 +66,7 @@
             <h3>Translate. Communicate. Connect. 💜</h3>
 
             <p>
-                Instantly translate your text into 100+ languages
+                Instantly translate your text into multiple languages
                 with the power of AI. Break language barriers and
                 connect with people around the world.
             </p>
@@ -159,6 +158,7 @@
                 <label>From:</label>
                 <div class="select-box">
                     <i class="fas fa-globe"></i>
+
                     <select id="sourceLanguage">
                         <option value="auto">Auto Detect</option>
                         <option value="en">English</option>
@@ -174,7 +174,17 @@
                         <option value="ko">Korean</option>
                         <option value="zh-CN">Chinese</option>
                         <option value="ar">Arabic</option>
+                        <option value="nl">Dutch</option>
+                        <option value="tr">Turkish</option>
+                        <option value="pl">Polish</option>
+                        <option value="sv">Swedish</option>
+                        <option value="da">Danish</option>
+                        <option value="fi">Finnish</option>
+                        <option value="el">Greek</option>
+                        <option value="id">Indonesian</option>
+                        <option value="uk">Ukrainian</option>
                     </select>
+
                 </div>
             </div>
 
@@ -186,9 +196,10 @@
                 <label>To:</label>
                 <div class="select-box">
                     <i class="fas fa-globe"></i>
+
                     <select id="targetLanguage">
                         <option value="en">English</option>
-                        <option value="bn">Bengali</option>
+                        <option value="bn" selected>Bengali</option>
                         <option value="hi">Hindi</option>
                         <option value="es">Spanish</option>
                         <option value="fr">French</option>
@@ -200,7 +211,17 @@
                         <option value="ko">Korean</option>
                         <option value="zh-CN">Chinese</option>
                         <option value="ar">Arabic</option>
+                        <option value="nl">Dutch</option>
+                        <option value="tr">Turkish</option>
+                        <option value="pl">Polish</option>
+                        <option value="sv">Swedish</option>
+                        <option value="da">Danish</option>
+                        <option value="fi">Finnish</option>
+                        <option value="el">Greek</option>
+                        <option value="id">Indonesian</option>
+                        <option value="uk">Ukrainian</option>
                     </select>
+
                 </div>
             </div>
 
@@ -220,7 +241,9 @@
 
                 <div class="text-footer">
                     <span id="charCount">0/500</span>
-                    <i class="fas fa-circle-xmark clear-icon" id="clearButton" title="Clear text"></i>
+                    <i class="fas fa-circle-xmark clear-icon"
+                       id="clearButton"
+                       title="Clear text"></i>
                 </div>
 
             </div>
@@ -253,7 +276,7 @@
         <!-- ACTION BUTTONS -->
         <div class="action-buttons">
 
-            <button class="action-btn clear-action" id="clearAction" onclick="document.getElementById('clearButton').click()">
+            <button class="action-btn clear-action" id="clearAction">
                 <i class="fas fa-trash"></i> Clear
             </button>
 
@@ -293,14 +316,14 @@
                 <i class="fas fa-bolt"></i>
             </div>
             <h3>Instant Translation</h3>
-            <p>Get accurate translations in seconds with intelligent AI technology.</p>
+            <p>Get translations in seconds with intelligent translation technology.</p>
         </div>
 
         <div class="feature-card">
             <div class="feature-icon">
                 <i class="fas fa-globe"></i>
             </div>
-            <h3>100+ Languages</h3>
+            <h3>Multiple Languages</h3>
             <p>Translate into multiple languages and connect with people worldwide.</p>
         </div>
 
@@ -309,7 +332,7 @@
                 <i class="fas fa-shield-halved"></i>
             </div>
             <h3>Accurate & Reliable</h3>
-            <p>Enjoy a smooth translation experience powered by AI.</p>
+            <p>Enjoy a smooth translation experience powered by translation APIs.</p>
         </div>
 
         <div class="feature-card">
@@ -326,26 +349,35 @@
 
 <!-- ABOUT SECTION -->
 <section class="about-section" id="about">
+
     <div class="about-content">
+
         <div class="about-icon">
             <i class="fas fa-language"></i>
         </div>
+
         <h2>About <span>LinguaAI</span></h2>
+
         <p>
-            LinguaAI is an AI-powered language translation platform
+            LinguaAI is a language translation platform
             designed to make communication easier. Our goal is to
             connect people across the world by breaking language barriers.
         </p>
+
         <a href="#translator" class="hero-btn">
             Try Translator <i class="fas fa-arrow-right"></i>
         </a>
+
     </div>
+
 </section>
 
 
 <!-- FOOTER -->
 <footer class="footer">
+
     <div class="footer-content">
+
         <div class="footer-logo">
             <i class="fas fa-language"></i>
             Lingua<span>AI</span>
@@ -354,15 +386,19 @@
         <p>Translate Today. Explore a Connected World. 💜</p>
 
         <div class="social-links">
-            <a href="https://github.com/" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github"></i>
+            </a>
             <a href="#"><i class="fab fa-linkedin-in"></i></a>
             <a href="#"><i class="fab fa-instagram"></i></a>
         </div>
+
     </div>
 
     <div class="copyright">
         © 2026 LinguaAI. All Rights Reserved.
     </div>
+
 </footer>
 
 

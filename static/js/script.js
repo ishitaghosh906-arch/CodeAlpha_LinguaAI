@@ -1,4 +1,3 @@
-
 // ======================================
 // LinguaAI - Translation Functionality
 // ======================================
@@ -8,12 +7,13 @@ const targetLanguage = document.getElementById("targetLanguage");
 
 const inputText = document.getElementById("inputText");
 const outputText = document.getElementById("outputText");
+const outputPlaceholder = document.getElementById("outputPlaceholder");
 
 const translateButton = document.getElementById("translateButton");
 const swapButton = document.getElementById("swapButton");
 
 const clearButton = document.getElementById("clearButton");
-const clearInputButton = document.getElementById("clearInputButton");
+const clearAction = document.getElementById("clearAction");
 
 const copyButton = document.getElementById("copyButton");
 const listenButton = document.getElementById("listenButton");
@@ -26,27 +26,67 @@ const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
 
+// ======================================
+// SPEECH LANGUAGE CODES
+// ======================================
+
+const speechLanguageCodes = {
+    en: "en-US",
+    bn: "bn-BD",
+    hi: "hi-IN",
+    es: "es-ES",
+    fr: "fr-FR",
+    de: "de-DE",
+    it: "it-IT",
+    pt: "pt-PT",
+    ru: "ru-RU",
+    ja: "ja-JP",
+    ko: "ko-KR",
+    "zh-CN": "zh-CN",
+    ar: "ar-SA",
+    nl: "nl-NL",
+    tr: "tr-TR",
+    pl: "pl-PL",
+    sv: "sv-SE",
+    da: "da-DK",
+    fi: "fi-FI",
+    el: "el-GR",
+    id: "id-ID",
+    uk: "uk-UA"
+};
+
+
+// ======================================
 // EMPTY OUTPUT
+// ======================================
 
 function showEmptyOutput() {
 
-    outputText.innerHTML = `
-        <div class="empty-output">
-            <div class="translation-symbol">
-                <i class="fa-regular fa-comment-dots"></i>
-                <i class="fa-solid fa-language"></i>
-            </div>
+    outputText.textContent = "";
+    outputText.classList.remove("translated");
 
-            <strong>Your translation will appear here</strong>
-
-            <p>Start by entering text and selecting languages.</p>
-        </div>
-    `;
+    outputPlaceholder.style.display = "block";
 
 }
 
 
+// ======================================
+// SHOW TRANSLATION
+// ======================================
+
+function showTranslation(text) {
+
+    outputText.textContent = text;
+    outputText.classList.add("translated");
+
+    outputPlaceholder.style.display = "none";
+
+}
+
+
+// ======================================
 // SHOW MESSAGE
+// ======================================
 
 function showMessage(message, type = "success") {
 
@@ -60,22 +100,25 @@ function showMessage(message, type = "success") {
         messageBox.textContent = "";
         messageBox.className = "message-box";
 
-    }, 3500);
+    }, 4000);
 
 }
 
 
+// ======================================
 // CHARACTER COUNTER
+// ======================================
 
 inputText.addEventListener("input", () => {
 
-    charCount.textContent =
-        `${inputText.value.length}/500`;
+    charCount.textContent = `${inputText.value.length}/500`;
 
 });
 
 
+// ======================================
 // TRANSLATE TEXT
+// ======================================
 
 translateButton.addEventListener("click", async () => {
 
@@ -83,45 +126,29 @@ translateButton.addEventListener("click", async () => {
 
     if (!text) {
 
-        showMessage(
-            "Please enter some text to translate.",
-            "error"
-        );
-
+        showMessage("Please enter some text to translate.", "error");
         inputText.focus();
         return;
-    }
 
-    if (text.length > 500) {
-
-        showMessage(
-            "Maximum 500 characters allowed.",
-            "error"
-        );
-
-        return;
     }
 
     if (sourceLanguage.value === targetLanguage.value) {
 
-        showMessage(
-            "Please select two different languages.",
-            "error"
-        );
-
+        showMessage("Please select two different languages.", "error");
         return;
+
     }
 
     translateButton.disabled = true;
 
     translateButton.innerHTML = `
-        <i class="fa-solid fa-spinner fa-spin"></i>
+        <i class="fas fa-spinner fa-spin"></i>
         Translating...
     `;
 
     outputStatus.textContent = "Translating...";
 
-    outputText.textContent = "";
+    showEmptyOutput();
 
     try {
 
@@ -136,9 +163,7 @@ translateButton.addEventListener("click", async () => {
             body: JSON.stringify({
 
                 text: text,
-
                 source: sourceLanguage.value,
-
                 target: targetLanguage.value
 
             })
@@ -149,30 +174,22 @@ translateButton.addEventListener("click", async () => {
 
         if (!response.ok) {
 
-            throw new Error(
-                data.error || "Translation failed."
-            );
+            throw new Error(data.error || "Translation failed.");
 
         }
 
         if (!data.translated_text) {
 
-            throw new Error(
-                "No translated text received."
-            );
+            throw new Error("No translated text received.");
 
         }
 
-        // DISPLAY TRANSLATION
-
-        outputText.textContent = data.translated_text;
+        showTranslation(data.translated_text);
 
         outputStatus.textContent =
-            "Translation completed successfully";
+            `Translated using ${data.provider || "Translation API"}`;
 
-        showMessage(
-            "Translation completed successfully!"
-        );
+        showMessage("Translation completed successfully!");
 
     }
 
@@ -194,9 +211,9 @@ translateButton.addEventListener("click", async () => {
         translateButton.disabled = false;
 
         translateButton.innerHTML = `
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-            Translate
-            <i class="fa-solid fa-chevron-right"></i>
+            <i class="fas fa-wand-magic-sparkles"></i>
+            <span>Translate Now</span>
+            <i class="fas fa-arrow-right"></i>
         `;
 
     }
@@ -204,7 +221,9 @@ translateButton.addEventListener("click", async () => {
 });
 
 
+// ======================================
 // SWAP LANGUAGES
+// ======================================
 
 swapButton.addEventListener("click", () => {
 
@@ -219,36 +238,31 @@ swapButton.addEventListener("click", () => {
         );
 
         return;
+
     }
 
     sourceLanguage.value = oldTarget;
     targetLanguage.value = oldSource;
 
     const oldInput = inputText.value;
+
     const oldOutput = outputText.classList.contains("translated")
         ? outputText.textContent
-        : (
-            outputText.querySelector(".empty-output")
-                ? ""
-                : outputText.textContent
-        );
+        : "";
 
     if (oldOutput) {
 
         inputText.value = oldOutput;
-        outputText.textContent = oldInput;
-        outputText.classList.add("translated");
+
+        showTranslation(oldInput);
 
     } else {
 
-        inputText.value = oldInput;
         showEmptyOutput();
-        outputText.classList.remove("translated");
 
     }
 
-    charCount.textContent =
-        `${inputText.value.length}/500`;
+    charCount.textContent = `${inputText.value.length}/500`;
 
     outputStatus.textContent = "Ready to translate";
 
@@ -257,7 +271,9 @@ swapButton.addEventListener("click", () => {
 });
 
 
-// CLEAR FUNCTION
+// ======================================
+// CLEAR TRANSLATION
+// ======================================
 
 function clearTranslation() {
 
@@ -265,20 +281,22 @@ function clearTranslation() {
 
     showEmptyOutput();
 
-    outputText.classList.remove("translated");
-
     charCount.textContent = "0/500";
 
     outputStatus.textContent = "Ready to translate";
 
     if ("speechSynthesis" in window) {
+
         speechSynthesis.cancel();
+
     }
 
 }
 
 
-// CLEAR BUTTON
+// ======================================
+// CLEAR BUTTONS
+// ======================================
 
 clearButton.addEventListener("click", () => {
 
@@ -288,36 +306,25 @@ clearButton.addEventListener("click", () => {
 
 });
 
+clearAction.addEventListener("click", () => {
 
-// CLEAR INPUT BUTTON
+    clearTranslation();
 
-clearInputButton.addEventListener("click", () => {
-
-    inputText.value = "";
-
-    charCount.textContent = "0/500";
-
-    inputText.focus();
-
-    showMessage("Input text cleared!");
+    showMessage("Text cleared successfully!");
 
 });
 
 
+// ======================================
 // COPY TRANSLATION
+// ======================================
 
 copyButton.addEventListener("click", async () => {
 
-    if (outputText.querySelector(".empty-output")) {
-
-        showMessage("Nothing to copy!", "error");
-        return;
-
-    }
-
     const translatedText = outputText.textContent.trim();
 
-    if (!translatedText) {
+    if (!translatedText ||
+        !outputText.classList.contains("translated")) {
 
         showMessage("Nothing to copy!", "error");
         return;
@@ -344,30 +351,18 @@ copyButton.addEventListener("click", async () => {
 });
 
 
+// ======================================
 // TEXT TO SPEECH
+// ======================================
 
 listenButton.addEventListener("click", () => {
 
-    if (outputText.querySelector(".empty-output")) {
-
-        showMessage(
-            "No translated text to listen to.",
-            "error"
-        );
-
-        return;
-
-    }
-
     const text = outputText.textContent.trim();
 
-    if (!text) {
+    if (!text ||
+        !outputText.classList.contains("translated")) {
 
-        showMessage(
-            "No translated text to listen to.",
-            "error"
-        );
-
+        showMessage("No translated text to listen to.", "error");
         return;
 
     }
@@ -387,38 +382,65 @@ listenButton.addEventListener("click", () => {
 
     const speech = new SpeechSynthesisUtterance(text);
 
-    speech.lang = targetLanguage.value;
+    speech.lang = speechLanguageCodes[targetLanguage.value] || "en-US";
 
     speech.rate = 0.9;
+    speech.pitch = 1;
+
+    speech.onstart = () => {
+
+        showMessage("Playing translation...");
+
+    };
+
+    speech.onend = () => {
+
+        showMessage("Speech playback completed.");
+
+    };
+
+    speech.onerror = (event) => {
+
+        showMessage(
+            "Speech error: " + event.error,
+            "error"
+        );
+
+    };
 
     speechSynthesis.speak(speech);
 
 });
 
 
+// ======================================
 // MOBILE MENU
+// ======================================
 
-menuToggle.addEventListener("click", () => {
+if (menuToggle && navLinks) {
 
-    navLinks.classList.toggle("active");
+    menuToggle.addEventListener("click", () => {
 
-});
-
-
-// CLOSE MOBILE MENU AFTER CLICKING LINK
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        navLinks.classList.remove("active");
+        navLinks.classList.toggle("active");
 
     });
 
-});
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            navLinks.classList.remove("active");
+
+        });
+
+    });
+
+}
 
 
+// ======================================
 // STOP SPEECH WHEN PAGE CLOSES
+// ======================================
 
 window.addEventListener("beforeunload", () => {
 
@@ -430,3 +452,11 @@ window.addEventListener("beforeunload", () => {
 
 });
 
+
+// ======================================
+// INITIALIZE
+// ======================================
+
+showEmptyOutput();
+
+console.log("LinguaAI JavaScript loaded successfully.");
